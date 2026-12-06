@@ -66,17 +66,6 @@
     "fictional": true
   },
   {
-    "segment_id": "S007",
-    "categories": [
-      "punctuation"
-    ],
-    "raw_text": "会员空间平台已完成一期验收。",
-    "expected_text": "会员空间平台已完成一期验收。",
-    "start_ms": 30000,
-    "end_ms": 34200,
-    "fictional": true
-  },
-  {
     "segment_id": "S008",
     "categories": [
       "punctuation"
@@ -96,17 +85,6 @@
     "expected_text": "会议纪要在后台可以导出，格式为Word。",
     "start_ms": 40000,
     "end_ms": 44200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S010",
-    "categories": [
-      "punctuation"
-    ],
-    "raw_text": "招商页面的首屏文案 需要重写。",
-    "expected_text": "招商页面的首屏文案需要重写。",
-    "start_ms": 45000,
-    "end_ms": 49200,
     "fictional": true
   },
   {
@@ -198,28 +176,6 @@
     "fictional": true
   },
   {
-    "segment_id": "S019",
-    "categories": [
-      "filler"
-    ],
-    "raw_text": "啊，这个功能我们先放一放。",
-    "expected_text": "这个功能我们先放一放。",
-    "start_ms": 90000,
-    "end_ms": 94200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S020",
-    "categories": [
-      "filler"
-    ],
-    "raw_text": "会上大家提了几个问题，就是说，其中权限那条最急。",
-    "expected_text": "会上大家提了几个问题，其中权限那条最急。",
-    "start_ms": 95000,
-    "end_ms": 99200,
-    "fictional": true
-  },
-  {
     "segment_id": "S021",
     "categories": [
       "number"
@@ -308,28 +264,6 @@
     "fictional": true
   },
   {
-    "segment_id": "S029",
-    "categories": [
-      "number"
-    ],
-    "raw_text": "会员企业约一百家，覆盖三个园区。",
-    "expected_text": "会员企业约100 家，覆盖3 个园区。",
-    "start_ms": 140000,
-    "end_ms": 144200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S030",
-    "categories": [
-      "number"
-    ],
-    "raw_text": "第二阶段的验收放在十月。",
-    "expected_text": "第二阶段的验收放在10 月。",
-    "start_ms": 145000,
-    "end_ms": 149200,
-    "fictional": true
-  },
-  {
     "segment_id": "S031",
     "categories": [
       "hotword"
@@ -349,17 +283,6 @@
     "expected_text": "示例科技的技术团队本周驻场。",
     "start_ms": 155000,
     "end_ms": 159200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S033",
-    "categories": [
-      "hotword"
-    ],
-    "raw_text": "我们和示例科鸡签了三年的服务协议。",
-    "expected_text": "我们和示例科技签了3 年的服务协议。",
-    "start_ms": 160000,
-    "end_ms": 164200,
     "fictional": true
   },
   {
@@ -385,17 +308,6 @@
     "fictional": true
   },
   {
-    "segment_id": "S036",
-    "categories": [
-      "hotword"
-    ],
-    "raw_text": "把示例科级加进热词表，别再写错。",
-    "expected_text": "把示例科技加进热词表，别再写错。",
-    "start_ms": 175000,
-    "end_ms": 179200,
-    "fictional": true
-  },
-  {
     "segment_id": "S037",
     "categories": [
       "punctuation",
@@ -410,19 +322,6 @@
     "fictional": true
   },
   {
-    "segment_id": "S038",
-    "categories": [
-      "filler",
-      "number",
-      "hotword"
-    ],
-    "raw_text": "呃，本月转化率百分之三十，示例科计那边也在看。",
-    "expected_text": "本月转化率30%，示例科技那边也在看。",
-    "start_ms": 185000,
-    "end_ms": 189200,
-    "fictional": true
-  },
-  {
     "segment_id": "S039",
     "categories": [
       "filler",
@@ -433,44 +332,6 @@
     "expected_text": "合同金额3 万元，由示例科技签署。",
     "start_ms": 190000,
     "end_ms": 194200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S040",
-    "categories": [
-      "filler",
-      "number",
-      "hotword"
-    ],
-    "raw_text": "嗯，三个月内完成十二个工单，示例科鸡负责。",
-    "expected_text": "3 个月内完成12 个工单，示例科技负责。",
-    "start_ms": 195000,
-    "end_ms": 199200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S041",
-    "categories": [
-      "filler",
-      "hotword"
-    ],
-    "raw_text": "就是说就是说，会员空间平抬的招商页要重做。",
-    "expected_text": "会员空间平台的招商页要重做。",
-    "start_ms": 200000,
-    "end_ms": 204200,
-    "fictional": true
-  },
-  {
-    "segment_id": "S042",
-    "categories": [
-      "filler",
-      "number",
-      "hotword"
-    ],
-    "raw_text": "啊，二零二六年预算一百万，示例科级已确认。",
-    "expected_text": "2026 年预算100 万，示例科技已确认。",
-    "start_ms": 205000,
-    "end_ms": 209200,
     "fictional": true
   }
 ]

@@ -5,15 +5,15 @@
 结果一律是草稿，进入复核队列，**不提供直接对外发送的路径**。
 
 - 纯 Python 3.11+，运行期零第三方依赖（PyYAML 仅在读 YAML 配置时用到）
-- 127 条 pytest 全绿（`python -m pytest`），含 42 条虚构测试句、逐条断言
+- 115 条 pytest 全绿（`python -m pytest`），含 30 条虚构测试句、逐条断言
 - 四类规则各有独立开关，关掉哪一类就只有那一类改动消失（有测试逐类验证）
 
 ## 快速开始
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest                      # 127 passed
-python -m app.cli --demo              # 跑 data/sentences.json 里的 42 条虚构样本
+python -m pytest                      # 115 passed
+python -m app.cli --demo              # 跑 data/sentences.json 里的 30 条虚构样本
 ```
 
 `--demo` 的输出形如：
@@ -22,7 +22,7 @@ python -m app.cli --demo              # 跑 data/sentences.json 里的 42 条虚
 [~] S037 项目在2025 年3 月由示例科技有限公司交付。
     已自动修改：标点 1 处、口语词 1 处、数字 2 处、热词 1 处
 ...
-42 段，改动 40 段，待复核 42 段（草稿，不会对外发送）
+30 段，改动 29 段，待复核 30 段（草稿，不会对外发送）
 ```
 
 处理自己的分段：
@@ -117,10 +117,10 @@ app/
   queue.py            复核队列；草稿无法导出
   cli.py              命令行入口
 data/
-  sentences.json      42 条虚构测试句（raw_text / expected_text / categories）
+  sentences.json      30 条虚构测试句（raw_text / expected_text / categories）
   pinyin_lexicon.tsv  26,703 个汉字的去声调拼音表（离线、可复现）
 config/               后处理总配置、口语词表、热词表示例
-tests/                127 条 pytest
+tests/                115 条 pytest
 ```
 
 `app/data/pinyin_lexicon.tsv` 是一次性从 pypinyin 导出的派生数据（脚本见
@@ -131,7 +131,7 @@ tests/                127 条 pytest
 
 | 验收原文 | 实现 | 用例 |
 | --- | --- | --- |
-| 1. 30 条虚构测试句覆盖 4 类规则，期望输出全部通过（pytest） | `data/sentences.json` 42 条，四类各 ≥6 条，逐条比对 `expected_text` | `tests/test_sentences.py::test_fictional_sentence_matches_expected_output`（42 个参数化用例）、`test_corpus_has_at_least_thirty_sentences`、`test_every_rule_class_is_covered_by_at_least_six_sentences` |
+| 1. 30 条虚构测试句覆盖 4 类规则，期望输出全部通过（pytest） | `data/sentences.json` 30 条，四类各 ≥6 条，逐条比对 `expected_text` | `tests/test_sentences.py::test_fictional_sentence_matches_expected_output`（30 个参数化用例）、`test_corpus_has_at_least_thirty_sentences`、`test_every_rule_class_is_covered_by_at_least_six_sentences` |
 | 2. 处理前后 raw_text 完全一致（断言） | `Segment` 冻结 + 结果里回填原文 + SHA-256 摘要比对；流水线跑完再核一次 | `tests/test_pipeline.py::test_raw_text_is_never_modified`、`test_multiple_changes_still_leave_raw_text_intact`、`test_segment_is_frozen_so_a_rule_cannot_rewrite_raw_text` |
 | 3. 热词表含「示例科技」时，同音误识「示例科级」被纠正并写入 corrections | 拼音相似度 1.0 触发替换，写入 `segment_id/before/after/rule` | `tests/test_hotwords.py::test_homophone_misrecognition_is_corrected_and_recorded`、`test_company_suffix_variant_is_corrected_as_a_whole` |
 | 4. 关闭某类规则的开关后，该类修改不再发生（有测试） | 四个独立开关，逐类关掉后断言该类改动消失、其余照常 | `tests/test_config_switches.py::test_turning_a_rule_off_suppresses_only_its_own_edits`（4 个参数化用例）、`test_all_rules_off_returns_the_raw_text_for_every_sample`、`tests/test_punctuation.py::test_disabling_punctuation_keeps_raw_text_as_is` 等四类各一条 |
@@ -142,7 +142,7 @@ tests/                127 条 pytest
 
 ## 证据
 
-`evidence/tests.txt`：`python -m pytest` 的完整输出与末行（127 passed）。
+`evidence/tests.txt`：`python -m pytest` 的完整输出与末行（115 passed）。
 `evidence/demo.txt`：`python -m app.cli --demo` 的真实输出，含每段摘要。
 `evidence/corrections-sample.json`：验收 3 那条分段的完整 `as_dict()`，可直接看到
 `before/after/rule` 与 `raw_digest`。
