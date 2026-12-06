@@ -1,0 +1,72 @@
+# 后处理规则总配置示例。
+# 部署时复制到部署目录，用环境变量 PP_CONFIG 指向它；密钥与路径一律走环境变量，
+# 仓库里不放任何真实凭据。
+rules:
+  punctuation:
+    enabled: true          # 标点恢复（含全角化、去重、句末补齐）
+    ensure_final_stop: true
+    collapse_repeats: true
+
+  filler:
+    enabled: true          # 口语词删减
+    strip_pause: true      # 删词时把挂在词上的逗号一起删掉
+    # 词表可以内联，也可以不写而使用代码内默认表；内联时 mode 必填：
+    #   always   = 出现在哪里都删（嗯/呃/唉）
+    #   isolated = 只在两侧都是停顿或段首段尾时删（保护「那个方案」）
+    #   dedupe   = 把重复的口吃坍缩成一份（那个那个 -> 那个）
+    fillers:
+      - { word: "嗯", mode: always }
+      - { word: "呃", mode: always }
+      - { word: "唉", mode: always }
+      - { word: "啊", mode: isolated }
+      - { word: "那个", mode: dedupe }
+      - { word: "这个", mode: dedupe }
+      - { word: "就是说", mode: dedupe }
+      - { word: "那个", mode: isolated }
+      - { word: "这个", mode: isolated }
+      - { word: "就是说", mode: isolated }
+
+  number:
+    enabled: true          # 数字规范：年份、百分比、带单位数量
+    # 只有后面跟着这些单位时才把中文数字写成阿拉伯数字；没有单位的一律不动，
+    # 以免把「第一阶段」「一下」改坏。
+    units:
+      - 分钟
+      - 小时
+      - 平方米
+      - 公里
+      - 个
+      - 位
+      - 名
+      - 家
+      - 人
+      - 次
+      - 天
+      - 月
+      - 日
+      - 年
+      - 条
+      - 场
+      - 份
+      - 届
+      - 倍
+      - 岁
+      - 周
+      - 台
+      - 间
+      - 层
+      - 元
+      - 块
+
+  hotword:
+    enabled: true          # 热词同音纠正
+    threshold: 0.86        # 拼音相似度阈值，低于它不改
+    min_chars: 2           # 热词最短长度，太短的词容易误伤
+    words:
+      - 示例科技
+      - 示例科技有限公司
+      - 会员空间平台
+      - 产业资源连接平台
+    # 保留表：确认不是误识别的同音词，永远不替换
+    protect:
+      - 会员控件

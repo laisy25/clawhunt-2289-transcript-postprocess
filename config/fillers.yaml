@@ -1,0 +1,19 @@
+# 口语词表（项目级）。mode 语义见 app/rules/fillers.py：
+#   always   —— 任何位置都删，用于语气词
+#   isolated —— 两侧是标点/空白/段首段尾才删，保护「那个方案」「这个功能」
+#   dedupe   —— 连续重复坍缩成一份（那个那个 -> 那个），坍缩后再按 isolated 判断
+#
+# 换成客户自己的口癖时只改这个文件，代码不用动；也可以不落文件，用环境变量
+# PP_FILLER_WORDS="嗯,呃,啊" 覆盖（该变量只支持 always/isolated 两种默认模式）。
+fillers:
+  - { word: "嗯", mode: always }
+  - { word: "呃", mode: always }
+  - { word: "唉", mode: always }
+  - { word: "啊", mode: isolated }
+  - { word: "那个", mode: dedupe }
+  - { word: "这个", mode: dedupe }
+  - { word: "就是说", mode: dedupe }
+  - { word: "然后", mode: dedupe }
+  - { word: "那个", mode: isolated }
+  - { word: "这个", mode: isolated }
+  - { word: "就是说", mode: isolated }

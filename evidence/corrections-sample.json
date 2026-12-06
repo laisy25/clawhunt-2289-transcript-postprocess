@@ -1,0 +1,40 @@
+{
+  "note": "验收 3：热词表含「示例科技」时，同音误识「示例科级」被纠正并写入 corrections",
+  "segment": {
+    "segment_id": "seg-acceptance-3",
+    "raw_text": "示例科级的技术团队本周驻场。",
+    "start_ms": 0,
+    "end_ms": 4200
+  },
+  "result": {
+    "segment_id": "seg-acceptance-3",
+    "raw_text": "示例科级的技术团队本周驻场。",
+    "raw_digest": "ff6867ccfa4d98143623c86ec682d3717cc4cb82d640d6c173841e1ccea4a402",
+    "text": "示例科技的技术团队本周驻场。",
+    "start_ms": 0,
+    "end_ms": 4200,
+    "speaker": null,
+    "status": "draft",
+    "needs_review": true,
+    "corrections": [
+      {
+        "segment_id": "seg-acceptance-3",
+        "before": "示例科级",
+        "after": "示例科技",
+        "rule": "hotword",
+        "start": 0,
+        "end": 4
+      }
+    ],
+    "summary": {
+      "counts": {
+        "punctuation": 0,
+        "filler": 0,
+        "number": 0,
+        "hotword": 1
+      },
+      "label": "已自动修改：热词 1 处",
+      "total": 1
+    }
+  }
+}

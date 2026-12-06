@@ -1,0 +1,3 @@
+# Runtime dependency: none for the pipeline itself; PyYAML is only imported when
+# PP_CONFIG points at a YAML file (the example config is YAML).
+PyYAML>=6.0
