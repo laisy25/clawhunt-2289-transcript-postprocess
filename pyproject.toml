@@ -13,6 +13,9 @@ dependencies = ["PyYAML>=6.0"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra"
+# keep the run output free of the pytest-asyncio deprecation banner so that the
+# last line of `python -m pytest` is the pass/fail summary
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.setuptools]
 packages = [
